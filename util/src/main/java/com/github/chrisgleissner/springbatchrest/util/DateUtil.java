@@ -7,8 +7,6 @@ import java.util.Date;
 public class DateUtil {
 
     public static LocalDateTime localDateTime(Date date) {
-        return date == null ? null : date.toInstant()
-                .atZone(ZoneId.systemDefault())
-                .toLocalDateTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

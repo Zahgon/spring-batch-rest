@@ -2,12 +2,10 @@ package com.github.chrisgleissner.springbatchrest.util.core.property;
 
 import com.github.chrisgleissner.springbatchrest.util.core.JobConfig;
 import org.springframework.core.env.*;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Properties;
-
 import static java.util.Collections.emptyMap;
 
 /**
@@ -15,6 +13,7 @@ import static java.util.Collections.emptyMap;
  */
 @Deprecated
 public class JobPropertyResolver extends PropertySourcesPropertyResolver {
+
     private final JobConfig jobConfig;
 
     public JobPropertyResolver(JobConfig jobConfig, Environment env) {
@@ -31,6 +30,6 @@ public class JobPropertyResolver extends PropertySourcesPropertyResolver {
     }
 
     public String toString() {
-        return String.format("Properties for job %s: %s", jobConfig.getName(), jobConfig.getProperties());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

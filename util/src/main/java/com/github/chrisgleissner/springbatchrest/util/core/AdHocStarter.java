@@ -19,27 +19,29 @@ import org.springframework.core.task.SimpleAsyncTaskExecutor;
 import org.springframework.core.task.SyncTaskExecutor;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Component;
-
 import javax.batch.operations.BatchRuntimeException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-
 import static java.lang.String.format;
 
 @Slf4j
 @Component
 public class AdHocStarter {
+
     private final JobLocator jobLocator;
+
     private final SimpleJobLauncher asyncJobLauncher;
+
     private final SimpleJobLauncher syncJobLauncher;
+
     private final JobPropertyResolvers jobPropertyResolvers;
+
     private final boolean addUniqueJobParameter;
+
     private final JobRegistry jobRegistry;
 
-    public AdHocStarter(JobLocator jobLocator, JobRepository jobRepository, JobPropertyResolvers jobPropertyResolvers,
-                        @Value("${com.github.chrisgleissner.springbatchrest.addUniqueJobParameter:true}") boolean addUniqueJobParameter,
-                        JobRegistry jobRegistry) {
+    public AdHocStarter(JobLocator jobLocator, JobRepository jobRepository, JobPropertyResolvers jobPropertyResolvers, @Value("${com.github.chrisgleissner.springbatchrest.addUniqueJobParameter:true}") boolean addUniqueJobParameter, JobRegistry jobRegistry) {
         this.jobLocator = jobLocator;
         asyncJobLauncher = jobLauncher(new SimpleAsyncTaskExecutor(), jobRepository);
         syncJobLauncher = jobLauncher(new SyncTaskExecutor(), jobRepository);
@@ -55,45 +57,16 @@ public class AdHocStarter {
         jobLauncher.setTaskExecutor(taskExecutor);
         return jobLauncher;
     }
-    
+
     public JobExecution start(Job job) {
-    	return this.start(job, true, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public JobExecution start(Job job, Boolean async, Map<String, Object> properties) {
-    	Job existingJob = null;
-		try {
-			existingJob = jobRegistry.getJob(job.getName());
-		} catch (NoSuchJobException e) {
-			log.info("Registering new job: " + job.getName());
-		}
-		JobConfig jobConfig = JobConfig.builder()
-				.asynchronous(async)
-				.properties(properties == null ? new HashMap<>() : properties)
-				.name(job.getName()).build();
-		JobBuilder.registerJob(jobRegistry, existingJob == null ? job : existingJob);
-		return this.start(jobConfig);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobExecution start(JobConfig jobConfig) {
-        try {
-            Job job = jobLocator.getJob(jobConfig.getName());
-            jobPropertyResolvers.started(jobConfig);
-
-            Map<String, JobParameter> params = JobParamUtil.convertRawToParamMap(jobConfig.getProperties());
-            if (addUniqueJobParameter)
-                params.put("uuid", new JobParameter(UUID.randomUUID().toString()));
-            JobParameters jobParameters = new JobParameters(params);
-
-            log.info("Starting {} with {}", jobConfig.getName(), jobConfig);
-            JobLauncher jobLauncher = jobConfig.isAsynchronous() ? asyncJobLauncher : syncJobLauncher;
-            return jobLauncher.run(job, jobParameters);
-        } catch (JobExecutionException e) {
-            throw new BatchRuntimeException(format("Failed to start job '%s' with %s. Reason: %s",
-                    jobConfig.getName(), jobConfig, e.getMessage()), e);
-        } catch (Exception e) {
-            throw new RuntimeException(format("Failed to start job '%s' with %s. Reason: %s",
-                    jobConfig.getName(), jobConfig, e.getMessage()), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

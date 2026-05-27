@@ -1,12 +1,11 @@
 package com.github.chrisgleissner.springbatchrest.api.core.jobexecution;
 
 import org.springframework.hateoas.RepresentationModel;
-
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-
 public class JobExecutionResource extends RepresentationModel<JobExecutionResource> {
+
     private JobExecution jobExecution;
 
     // For Jackson
@@ -19,6 +18,6 @@ public class JobExecutionResource extends RepresentationModel<JobExecutionResour
     }
 
     public JobExecution getJobExecution() {
-        return jobExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

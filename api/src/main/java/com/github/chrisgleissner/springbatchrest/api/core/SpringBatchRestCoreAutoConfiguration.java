@@ -15,13 +15,12 @@ import org.springframework.boot.info.BuildProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-
 import static com.github.chrisgleissner.springbatchrest.api.core.Constants.REST_API_ENABLED;
 
 @Configuration
 @EnableBatchProcessing
 @ConditionalOnProperty(name = REST_API_ENABLED, havingValue = "true", matchIfMissing = true)
-@ComponentScan(basePackageClasses= {AdHocStarter.class, JobController.class, JobExecutionController.class })
+@ComponentScan(basePackageClasses = { AdHocStarter.class, JobController.class, JobExecutionController.class })
 public class SpringBatchRestCoreAutoConfiguration {
 
     @Autowired(required = false)
@@ -30,13 +29,6 @@ public class SpringBatchRestCoreAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public OpenAPI customOpenAPI() {
-        return new OpenAPI()
-                .components(new Components())
-                .info(new Info()
-                        .title("Spring Batch REST")
-                        .version(buildProperties == null ? null : String.format("%s  -  Build time %s", buildProperties.getVersion(), buildProperties.getTime()))
-                        .description("REST API for controlling and viewing <a href=\"https://spring.io/projects/spring-batch\">" +
-                                "Spring Batch</a> jobs and their <a href=\"http://www.quartz-scheduler.org\">Quartz</a> schedules.")
-                        .license(new License().name("Apache License 2.0").url("http://github.com/chrisgleissner/spring-batch-rest/blob/master/LICENSE")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

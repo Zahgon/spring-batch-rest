@@ -9,7 +9,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.explore.JobExplorer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import javax.batch.operations.NoSuchJobExecutionException;
 import java.util.Collection;
 import java.util.Optional;
@@ -19,8 +18,11 @@ import java.util.stream.Collectors;
 public class JobExecutionService {
 
     private final static Logger logger = LoggerFactory.getLogger(JobExecutionService.class);
+
     private final AdHocStarter adHocStarter;
+
     private final JobExplorer jobExplorer;
+
     private final CachedJobExecutionProvider jobExecutionProvider;
 
     @Autowired
@@ -31,29 +33,18 @@ public class JobExecutionService {
     }
 
     public JobExecution jobExecution(long executionId) {
-        org.springframework.batch.core.JobExecution jobExecution = jobExplorer.getJobExecution(executionId);
-        if (jobExecution == null)
-            throw new NoSuchJobExecutionException("Could not find job execution with ID " + executionId);
-        return JobExecution.fromSpring(jobExecution);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Collection<JobExecution> jobExecutions(Optional<String> jobNameRegexp,
-                                                  Optional<String> exitCode,
-                                                  int maxNumberOfExecutionsPerJobName) {
-        logger.debug("Getting job executions(jobNameRegexp={}, exitCode={}, maxNumberOfExecutionsPerJobName={})",
-                jobNameRegexp, exitCode, maxNumberOfExecutionsPerJobName);
-        return jobExecutionProvider.getJobExecutions(jobNameRegexp, exitCode, maxNumberOfExecutionsPerJobName).stream()
-                .map(JobExecution::fromSpring)
-                .collect(Collectors.toList());
-
+    public Collection<JobExecution> jobExecutions(Optional<String> jobNameRegexp, Optional<String> exitCode, int maxNumberOfExecutionsPerJobName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobExecution launch(JobConfig jobConfig) {
-        return JobExecution.fromSpring(adHocStarter.start(jobConfig));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Job job(String jobName) {
-        return new Job(jobName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

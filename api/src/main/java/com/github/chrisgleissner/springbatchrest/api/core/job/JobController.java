@@ -8,9 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.Collection;
-
 import static com.github.chrisgleissner.springbatchrest.api.core.Constants.REST_API_ENABLED;
 import static java.util.stream.Collectors.toList;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
@@ -27,13 +25,12 @@ public class JobController {
     @Operation(summary = "Get a Spring Batch job by name")
     @GetMapping("/{jobName}")
     public JobResource get(@PathVariable String jobName) {
-        return new JobResource(jobService.job(jobName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Operation(summary = "Get all Spring Batch jobs")
     @GetMapping
     public CollectionModel<JobResource> all() {
-        Collection<JobResource> jobs = jobService.jobs().stream().map(JobResource::new).collect(toList());
-        return new CollectionModel<>(jobs, linkTo(methodOn(JobController.class).all()).withSelfRel());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

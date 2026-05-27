@@ -11,17 +11,13 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.scheduling.concurrent.ConcurrentTaskExecutor;
-
 import javax.sql.DataSource;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Configuration 
-@ComponentScan(basePackages = { 
-		"com.github.chrisgleissner.springbatchrest.util.core",
-		"com.github.chrisgleissner.springbatchrest.util.core.property"
-		})
-@EnableBatchProcessing 
+@Configuration
+@ComponentScan(basePackages = { "com.github.chrisgleissner.springbatchrest.util.core", "com.github.chrisgleissner.springbatchrest.util.core.property" })
+@EnableBatchProcessing
 @EnableAspectJAutoProxy
 public class AdHocBatchConfig extends DefaultBatchConfigurer {
 
@@ -39,14 +35,10 @@ public class AdHocBatchConfig extends DefaultBatchConfigurer {
 
     @Override
     public void setDataSource(DataSource dataSource) {
-        // override to do not set datasource even if a datasource exist.
-        // initialize will use a Map based JobRepository (instead of database)
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobLauncher getJobLauncher() {
-        SimpleJobLauncher jobLauncher = new SimpleJobLauncher();
-        jobLauncher.setJobRepository(jobRepository);
-        jobLauncher.setTaskExecutor(new ConcurrentTaskExecutor(executorService));
-        return jobLauncher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

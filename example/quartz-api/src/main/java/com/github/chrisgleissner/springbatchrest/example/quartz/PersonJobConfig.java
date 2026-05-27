@@ -26,66 +26,48 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.core.io.ClassPathResource;
-
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-
 import static com.google.common.collect.Lists.newArrayList;
 import static java.util.Collections.synchronizedList;
 
-@Configuration @RequiredArgsConstructor @Slf4j
+@Configuration
+@RequiredArgsConstructor
+@Slf4j
 public class PersonJobConfig {
+
     static final String JOB_NAME = "personJob";
+
     static final String LAST_NAME_PREFIX = "lastNamePrefix";
 
     private final JobBuilderFactory jobs;
+
     private final StepBuilderFactory steps;
+
     private final AdHocScheduler adHocScheduler;
+
     private final Environment environment;
 
     @Bean
     Job personJob(@Qualifier("personStep") Step personStep) {
-        return adHocScheduler.schedule(PersonJobConfig.JOB_NAME, jobs.get(JOB_NAME)
-                .incrementer(new RunIdIncrementer())
-                .flow(personStep)
-                .end()
-                .build(), "0 0 12 * * ?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     Step personStep(@Qualifier("personProcessor") ItemProcessor personProcessor) {
-        return steps.get("personStep")
-                .allowStartIfComplete(true)
-                .<Person, Person>chunk(3)
-                .reader(personReader())
-                .processor(personProcessor)
-                .writer(personWriter())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     FlatFileItemReader<Person> personReader() {
-        return new FlatFileItemReaderBuilder<Person>()
-                .name("personItemReader")
-                .resource(new ClassPathResource("person.csv"))
-                .delimited()
-                .names(new String[]{"firstName", "lastName"})
-                .fieldSetMapper(new BeanWrapperFieldSetMapper<Person>() {{
-                    setTargetType(Person.class);
-                }})
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Bean @StepScope
-    ItemProcessor personProcessor(
-            @Qualifier("personNameCaseChange") ItemProcessor personNameCaseChange,
-            @Value("#{jobParameters['" + LAST_NAME_PREFIX + "']}") String lastNamePrefix) {
-        CompositeItemProcessor p = new CompositeItemProcessor();
-        p.setDelegates(newArrayList(
-                personNameFilter(Optional.ofNullable(lastNamePrefix).orElseGet(() -> environment.getProperty(LAST_NAME_PREFIX))),
-                personNameCaseChange));
-        return p;
+    @Bean
+    @StepScope
+    ItemProcessor personProcessor(@Qualifier("personNameCaseChange") ItemProcessor personNameCaseChange, @Value("#{jobParameters['" + LAST_NAME_PREFIX + "']}") String lastNamePrefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ItemProcessor personNameFilter(String lastNamePrefix) {
@@ -95,34 +77,32 @@ public class PersonJobConfig {
         });
     }
 
-    @Bean @StepScope
+    @Bean
+    @StepScope
     ItemProcessor personNameCaseChange(@Value("#{jobParameters['upperCase']}") Boolean upperCaseParam) {
-        boolean upperCase = upperCaseParam == null ? false : upperCaseParam;
-        log.info("personNameCaseChange(upperCase={})", upperCase);
-        return new FunctionItemProcessor<Person, Person>(p -> new Person(
-                upperCase ? p.firstName.toUpperCase() : p.firstName.toLowerCase(),
-                upperCase ? p.lastName.toUpperCase() : p.lastName.toLowerCase()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     CacheItemWriter<Person> personWriter() {
-        return new CacheItemWriter<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public class CacheItemWriter<T> implements ItemWriter<T> {
+
         private List<T> items = synchronizedList(new LinkedList<>());
 
         @Override
         public void write(List<? extends T> items) {
-            this.items.addAll(items);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<T> getItems() {
-            return items;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void clear() {
-            items.clear();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -130,7 +110,9 @@ public class PersonJobConfig {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Person {
+
         private String firstName;
+
         private String lastName;
     }
 }

@@ -8,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.PropertyResolver;
 import org.springframework.stereotype.Component;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
@@ -17,7 +16,8 @@ import java.util.function.Consumer;
  * @deprecated see notes at {@link JobPropertyResolvers#JobProperties}
  */
 @Deprecated
-@Slf4j @Component
+@Slf4j
+@Component
 public class JobPropertyResolvers implements Consumer<JobExecution> {
 
     /**
@@ -43,6 +43,7 @@ public class JobPropertyResolvers implements Consumer<JobExecution> {
     public static JobPropertyResolvers JobProperties;
 
     private Environment environment;
+
     private Map<String, JobPropertyResolver> resolvers = new ConcurrentHashMap<>();
 
     @Autowired
@@ -53,23 +54,15 @@ public class JobPropertyResolvers implements Consumer<JobExecution> {
     }
 
     public PropertyResolver of(String jobName) {
-        JobPropertyResolver jobPropertyResolver = resolvers.get(jobName);
-        return jobPropertyResolver == null ? environment : jobPropertyResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void started(JobConfig jobConfig) {
-        String jobName = jobConfig.getName();
-        JobPropertyResolver resolver = new JobPropertyResolver(jobConfig, environment);
-        resolvers.put(jobName, resolver);
-        log.info("Enabled {}", resolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(JobExecution je) {
-        if (!je.isRunning()) {
-            JobPropertyResolver resolver = resolvers.remove(je.getJobInstance().getJobName());
-            if (resolver != null)
-                log.info("Disabled {}", je.getJobInstance().getJobName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

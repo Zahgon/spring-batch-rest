@@ -15,54 +15,41 @@ import org.springframework.batch.core.step.tasklet.Tasklet;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.PropertyResolver;
 import org.springframework.stereotype.Component;
-
 import java.util.function.Consumer;
 
-@Component @RequiredArgsConstructor
+@Component
+@RequiredArgsConstructor
 public class JobBuilder {
+
     private final JobRegistry jobRegistry;
+
     private final JobBuilderFactory jobs;
+
     private final StepBuilderFactory steps;
+
     private final Environment environment;
 
     public static Job registerJob(JobRegistry jobRegistry, Job job) {
-        jobRegistry.unregister(job.getName());
-        try {
-            jobRegistry.register(new JobFactory() {
-                @Override
-                public Job createJob() {
-                    return job;
-                }
-
-                @Override
-                public String getJobName() {
-                    return job.getName();
-                }
-            });
-        } catch (Exception e) {
-            throw new RuntimeException("Could not create " + job.getName(), e);
-        }
-        return job;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Job registerJob(Job job) {
-        return registerJob(jobRegistry, job);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Job createJob(String name, Runnable runnable) {
-        return createJob(name, new RunnableTasklet(runnable));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Job createJob(String name, Tasklet tasklet) {
-        return registerJob(jobs.get(name).incrementer(new RunIdIncrementer())
-                .start(steps.get("step").allowStartIfComplete(true).tasklet(tasklet).build()).build());
+        return registerJob(jobs.get(name).incrementer(new RunIdIncrementer()).start(steps.get("step").allowStartIfComplete(true).tasklet(tasklet).build()).build());
     }
 
     public Job createJob(String name, Consumer<PropertyResolver> propertyResolverConsumer) {
-        return createJob(name, new PropertyResolverConsumerTasklet(environment, propertyResolverConsumer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Job createJobFromStepExecutionConsumer(String name, Consumer<StepExecution> stepExecutionConsumer) {
-        return createJob(name, new StepExecutionListenerTasklet(stepExecutionConsumer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,29 +15,30 @@ import org.springframework.core.env.PropertiesPropertySource;
 import org.springframework.core.env.PropertyResolver;
 import org.springframework.core.env.PropertySources;
 import org.springframework.core.env.PropertySourcesPropertyResolver;
-
 import java.util.Optional;
 import java.util.Properties;
 import java.util.function.Consumer;
-
 import static org.springframework.batch.repeat.RepeatStatus.FINISHED;
 
 @RequiredArgsConstructor
 public class StepExecutionListenerTasklet implements Tasklet, StepExecutionListener {
+
     private final Consumer<StepExecution> stepExecutionConsumer;
+
     private StepExecution stepExecution;
 
     @Override
     public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) {
-        stepExecutionConsumer.accept(stepExecution);
-        return FINISHED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void beforeStep(StepExecution stepExecution) {
-        this.stepExecution = stepExecution;
+    @Override
+    public void beforeStep(StepExecution stepExecution) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public ExitStatus afterStep(StepExecution stepExecution) {
-        return null;
+    @Override
+    public ExitStatus afterStep(StepExecution stepExecution) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
